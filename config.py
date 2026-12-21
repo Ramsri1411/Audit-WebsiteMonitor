@@ -8,22 +8,6 @@ CHAT_ID = os.getenv("CHAT_ID", "1417372406")
 # Tesseract Path
 TESSERACT_CMD = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
-# Site Configurations
-NETLIFY_CONFIG = {
-    "url": "https://frabjous-treacle-fc1e28.netlify.app/",
-    "username": os.getenv("SITE_USERNAME", "auditor"),
-    "password": os.getenv("SITE_PASSWORD", "audit2026"),
-    "cache_file": "last_netlify.txt",
-    "selectors": {
-        "username": "#username",
-        "password": "#password",
-        "captcha_canvas": "#captcha-canvas",
-        "captcha_input": "#captcha",
-        "login_btn": 'button[type="submit"]',
-        "notif_count": "#notices > article:nth-child(1) > p"
-    }
-}
-
 PUBLIC_SITES = {
     "IBBI": {
         "url": "https://ibbi.gov.in/",
@@ -39,6 +23,22 @@ PUBLIC_SITES = {
         "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListingAll=yes",
         "selector": "#sample_1 > tbody > tr:nth-child(1) > td:nth-child(3) > a",
         "cache_file": "last_sebi.txt"
+    },
+  "CBDT_NOTIFICATIONS": {
+        "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+        "selector": ".views-row:has-text('Notification No.')",
+        "cache_file": "last_cbdt_notifications.txt"
+    },
+    # Temporarily disabled: page 1 currently has 0 circular rows (circular_hits: 0), causing 30s timeouts.
+    # "CBDT_CIRCULARS": {
+    #     "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+    #     "selector": ".views-row:has-text('Circular')",
+    #     "cache_file": "last_cbdt_circulars.txt"
+    # },
+    "CBDT_LATEST_NEWS": {
+        "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+        "selector": "main ul li:first-child, .views-row:first-child",
+        "cache_file": "last_cbdt_latest_news.txt"
     },
     "CBIC": {
         "url": "https://www.cbic.gov.in/entities/view-sticker",
@@ -61,3 +61,4 @@ PUBLIC_SITES = {
         "cache_file": "last_pib.txt"
     }
 }
+
